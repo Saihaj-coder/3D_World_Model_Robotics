@@ -2,6 +2,47 @@
 
 Can an agent decide when to change viewpoint, push a blocker, or grasp a requested object? The first milestone studies a smaller question. When a spherical fingertip pushes a box, how far does the box move, and does it bump a nearby target?
 
+## Milestone 2 — Locate objects from RGB-D
+
+Can we find the center of a partly hidden object using the camera images? On the four held-out shelf layouts, combining the front and oblique views produced a target estimate in **13 of 16 captures**, with a **1.17 mm mean 3D center error** on those 13. Both cameras completely missed the target in the remaining three. The blue blocker was visible in every capture.
+
+| Camera input | Blocker coverage | Blocker mean error | Target coverage | Target mean error |
+| --- | ---: | ---: | ---: | ---: |
+| Front | 16/16 | 0.207 mm | 4/16 | 0.88 mm |
+| Oblique | 16/16 | 0.032 mm | 11/16 | 1.40 mm |
+| Both | 16/16 | 0.024 mm | 13/16 | 1.17 mm |
+
+Coverage counts estimates supported by at least 12 valid object pixels across the selected views. Error is Euclidean distance to the MuJoCo object center, conditional on an estimate. The four layouts each contribute the common starting frame once and one final frame for each of the three commands. On the **same four** target captures observable from the front, switching from front-only to fused reduced error from 0.88 to 0.05 mm. As a size-free baseline, the midpoint of the visible points' axis-aligned bounds missed the target center by 11.00 mm on the same 13 captures where the fused estimator returned a result.
+
+### How one estimate works
+
+1. **Separate the visible objects.** In [localize.py](shelf_push/localize.py), `mask_for` identifies the blue blocker and orange target by color. `backproject` takes each valid masked pixel, converts its axial depth from millimeters to meters and uses the camera intrinsics to obtain a 3D point. The known camera-to-shelf transform puts both views in one coordinate system.
+2. **Fit the center.** `fit_center` fits an upright cuboid of known dimensions to the measured surfaces. It searches over the center and yaw. Neighboring depth pixels help reject poses that would fill observed free space. A weak preference for the observed midpoint resolves ties in poorly observed directions. A capture below the pixel threshold returns an unknown position (`NaN`).
+3. **Score it.** [evaluate_localization.py](shelf_push/evaluate_localization.py) compares the estimate to the simulator label after fitting. Each estimator call uses one capture time. The estimator receives RGB-D and calibration plus the two objects' fixed dimensions. The scoring labels, robot command and later frames are outside its inputs.
+
+![The hardest held-out estimate. The thin orange strip supplies the only visible target pixels. The top view marks its visible surfaces and the estimated and true centers.](results/rgbd_v0/test_example.png)
+
+On layout 23 after the missed push, the oblique image contained just 12 valid target pixels and the front image contained zero. The estimated center was 6.70 mm from ground truth. The circle can project onto the blue blocker because the target's center is behind it. Submillimeter values elsewhere reflect the ideal calibrated renderer, flat colors, known rigid dimensions and a fit across many depth samples. These results apply to settled cuboids in this simulation.
+
+### Try it
+
+```python
+import numpy as np
+from shelf_push.localize import cuboid_half_sizes, fit_center, object_views
+
+with np.load("datasets/push-v0.npz") as batch:
+    i = np.flatnonzero((batch["seed"] == 7) & (batch["branch"] == "left"))[0]
+    views = object_views(batch["rgb"][i, 0], batch["depth_mm"][i, 0],
+                         batch["K"], batch["world_from_camera"], "target_cube")
+    estimate = fit_center(views, cuboid_half_sizes()["target_cube"])
+    print("Visible pixels per view:", [len(v.points) for v in views])
+    print("Estimated shelf XYZ in meters:", estimate.fitted_center)
+    truth = batch["label_object_pose"][i, 0, 1, :3]
+    print("3D center error in mm:", 1000 * np.linalg.norm(estimate.fitted_center - truth))
+```
+
+Reproduce with `python -m shelf_push.evaluate_localization --output data/milestone2`. The [saved center estimates](results/rgbd_v0/fused_centers.npz) cover all 96 episodes in dataset order. `center_xyz_m` has axes episode × before/after × blocker/target × XYZ. `pixels_per_view` uses front/oblique counts on its last axis. Orientation is a nuisance variable in the fit and is not exported as an observed pose. [Metrics by split](results/rgbd_v0/metrics.json) · [Per-capture errors and pixel counts](results/rgbd_v0/capture_errors.csv)
+
 ## Milestone 1 — Predict one push
 
 Given the initial simulator poses of both objects and a proposed push, a small CPU-trained neural network predicts the 3D displacement of each object after settling. On **12 transitions from four held-out layouts**, the target's mean endpoint error was **8.82 mm**. The strongest baseline averaged the training outcomes for each command and reached **15.67 mm**. That baseline retained a slight advantage for the directly pushed box.
@@ -41,7 +82,7 @@ After installing `requirements.txt`, reproduce the fit, checkpoint, metrics and 
 
 [push-v0.npz](datasets/push-v0.npz) contains **96 one-action episodes from 32 simulated layouts**, generated with MuJoCo 3.3.7. Each layout is reset to the same initial state three times. Two pushes approach opposite sides of the blocker's front face. A third passes beside both objects as a no-contact control. The seeded layouts vary the initial object positions, yaw and separation. The splits contain 24 training, four validation and four test layouts.
 
-For this controlled pilot the target is an orange cube, the blocker is a blue box, and the actuator is a scripted, position-controlled spherical fingertip. The collector uses the initial blocker position to place the probe. Two fixed virtual cameras record simultaneous, flat-color RGB and optical-axis depth before the action and after the probe lifts, parks and the objects settle. Multi-view training data are available even when an individual camera cannot see the target. RGB-D state estimation, wrist-mounted sensing, grasp execution and MPC are subsequent experiments. The [project brief](PROJECT_BRIEF.md) describes the larger shelf-search study and its proposed PyBullet benchmark.
+For this controlled pilot the target is an orange cube, the blocker is a blue box, and the actuator is a scripted, position-controlled spherical fingertip. The collector uses the initial blocker position to place the probe. Two fixed virtual cameras record simultaneous, flat-color RGB and optical-axis depth before the action and after the probe lifts, parks and the objects settle. Multi-view training data are available even when an individual camera cannot see the target. Wrist-mounted sensing, grasp execution and MPC are subsequent experiments. The [project brief](PROJECT_BRIEF.md) describes the larger shelf-search study and its proposed PyBullet benchmark.
 
 ### Inspect one example
 

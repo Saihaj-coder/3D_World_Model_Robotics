@@ -1,0 +1,182 @@
+{
+  "train": {
+    "blocker": {
+      "front": {
+        "estimated": 96,
+        "captures": 96,
+        "zero_pixels": 0,
+        "mean_mm": 0.06395220694703911,
+        "median_mm": 0.0341706644344634,
+        "max_mm": 0.5301369764696725,
+        "bounds_mean_mm": 8.436363388482684
+      },
+      "oblique": {
+        "estimated": 96,
+        "captures": 96,
+        "zero_pixels": 0,
+        "mean_mm": 0.031625773692924,
+        "median_mm": 0.031666578424057595,
+        "max_mm": 0.06342587058426412,
+        "bounds_mean_mm": 2.2701382277939572
+      },
+      "fused": {
+        "estimated": 96,
+        "captures": 96,
+        "zero_pixels": 0,
+        "mean_mm": 0.025736717380187336,
+        "median_mm": 0.0245539085120143,
+        "max_mm": 0.05665597042709283,
+        "bounds_mean_mm": 1.6542808551524681
+      }
+    },
+    "target_cube": {
+      "front": {
+        "estimated": 18,
+        "captures": 96,
+        "zero_pixels": 74,
+        "mean_mm": 2.3673852857595055,
+        "median_mm": 0.8521821790105805,
+        "max_mm": 12.957809956555229,
+        "bounds_mean_mm": 16.494166947039467
+      },
+      "oblique": {
+        "estimated": 71,
+        "captures": 96,
+        "zero_pixels": 23,
+        "mean_mm": 0.5434364400274383,
+        "median_mm": 0.08370297674323846,
+        "max_mm": 3.7646575787698935,
+        "bounds_mean_mm": 8.43737697028635
+      },
+      "fused": {
+        "estimated": 82,
+        "captures": 96,
+        "zero_pixels": 13,
+        "mean_mm": 0.6160087719106726,
+        "median_mm": 0.10745384631274474,
+        "max_mm": 7.943643156399307,
+        "bounds_mean_mm": 8.951875548006559
+      }
+    }
+  },
+  "validation": {
+    "blocker": {
+      "front": {
+        "estimated": 16,
+        "captures": 16,
+        "zero_pixels": 0,
+        "mean_mm": 0.04086345833289106,
+        "median_mm": 0.03975254611746279,
+        "max_mm": 0.0800859717836573,
+        "bounds_mean_mm": 9.743240178590067
+      },
+      "oblique": {
+        "estimated": 16,
+        "captures": 16,
+        "zero_pixels": 0,
+        "mean_mm": 0.031577446772631024,
+        "median_mm": 0.02809945617481207,
+        "max_mm": 0.08439395113690143,
+        "bounds_mean_mm": 2.286703199908842
+      },
+      "fused": {
+        "estimated": 16,
+        "captures": 16,
+        "zero_pixels": 0,
+        "mean_mm": 0.026212942492989645,
+        "median_mm": 0.028975145141650942,
+        "max_mm": 0.04325368598233007,
+        "bounds_mean_mm": 1.4153745160665558
+      }
+    },
+    "target_cube": {
+      "front": {
+        "estimated": 1,
+        "captures": 16,
+        "zero_pixels": 15,
+        "mean_mm": 0.06014317276070746,
+        "median_mm": 0.06014317276070746,
+        "max_mm": 0.06014317276070746,
+        "bounds_mean_mm": 6.139195338883155
+      },
+      "oblique": {
+        "estimated": 16,
+        "captures": 16,
+        "zero_pixels": 0,
+        "mean_mm": 1.1766522824667156,
+        "median_mm": 0.08430254426414205,
+        "max_mm": 9.396481681139447,
+        "bounds_mean_mm": 9.226627964308896
+      },
+      "fused": {
+        "estimated": 16,
+        "captures": 16,
+        "zero_pixels": 0,
+        "mean_mm": 1.176301994050244,
+        "median_mm": 0.08430254426414205,
+        "max_mm": 9.396481681139447,
+        "bounds_mean_mm": 9.228830048488305
+      }
+    }
+  },
+  "test": {
+    "blocker": {
+      "front": {
+        "estimated": 16,
+        "captures": 16,
+        "zero_pixels": 0,
+        "mean_mm": 0.20681469141996722,
+        "median_mm": 0.03027461377619786,
+        "max_mm": 1.900683457606664,
+        "bounds_mean_mm": 8.252800817534663
+      },
+      "oblique": {
+        "estimated": 16,
+        "captures": 16,
+        "zero_pixels": 0,
+        "mean_mm": 0.03202742565263866,
+        "median_mm": 0.029669200138250557,
+        "max_mm": 0.059079667654675025,
+        "bounds_mean_mm": 2.395386006201462
+      },
+      "fused": {
+        "estimated": 16,
+        "captures": 16,
+        "zero_pixels": 0,
+        "mean_mm": 0.023964560797436203,
+        "median_mm": 0.024603553703386523,
+        "max_mm": 0.04864038627317209,
+        "bounds_mean_mm": 1.197842302361718
+      }
+    },
+    "target_cube": {
+      "front": {
+        "estimated": 4,
+        "captures": 16,
+        "zero_pixels": 12,
+        "mean_mm": 0.8762092832686073,
+        "median_mm": 0.8827951119517408,
+        "max_mm": 1.6863325242454588,
+        "bounds_mean_mm": 18.00792831661358
+      },
+      "oblique": {
+        "estimated": 11,
+        "captures": 16,
+        "zero_pixels": 4,
+        "mean_mm": 1.3991807080139813,
+        "median_mm": 0.06341888884460545,
+        "max_mm": 6.699326667316303,
+        "bounds_mean_mm": 13.424118769204448
+      },
+      "fused": {
+        "estimated": 13,
+        "captures": 16,
+        "zero_pixels": 3,
+        "mean_mm": 1.1727493572613072,
+        "median_mm": 0.052914384925488805,
+        "max_mm": 6.699326667316303,
+        "bounds_mean_mm": 10.999428274324014
+      }
+    }
+  }
+}
