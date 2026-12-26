@@ -1,0 +1,69 @@
+# Alternative project — When is a push worth spending?
+
+**A visual world model for goal-directed manipulation with hidden mass distribution**
+
+Imagine two identical T-shaped blocks. A robot sees the same silhouette and the same target pose in both scenes. A push near the crossbar can turn the blocks by different amounts because their centers of mass differ. If the robot has only 25 control steps, should it push straight toward the target, deliberately test the block, or choose a contact that does both?
+
+**Hypothesis.** Choosing the first contact for its effect on the remaining plan will improve placement success on some ambiguous starts, even after charging for the approach and push. Expect little benefit when a goal-directed first push already reveals enough, when both possible dynamics favor the same move, or when too few steps remain to exploit the information. The deliverable is a curve showing where each strategy wins.
+
+**Completed feasibility check.** The included pilot uses standard gym-pusht 0.1.8 with two hidden center-of-gravity settings and identical initial 96 × 96 RGB frames. Six repeated control commands produced a 37.64° final orientation difference for a center push and 26.73° for an oblique push. A no-contact command produced zero divergence. These measurements are for one starting geometry and use the standard Gym environment. The Michigan paper's evaluation is a separate future experiment. [Pilot source](pilot/paired_push.py)
+
+## Why this project
+
+Segmentation gives us a way to measure what the contact did. Registration turns two silhouettes into a displacement and rotation. Multimodal fusion connects that motion to the pusher command that caused it. The new research skill is to predict several possible futures, choose a physical action, and test the prediction by executing it. The first task is planar, with known camera geometry. An oblique RGB-D camera and 3D pose estimation are a second experiment once the planning result is understood.
+
+I also considered active object scanning and ultrasound probe navigation. Scanning a YCB object would make good use of 3D reconstruction experience, and MAGICIAN is a strong recent example of planning camera trajectories with imagined geometry. Moving an object adds an intervention that changes the scene itself. Simulated probe navigation would bring in the medical background, but evaluating how a probe moves and how a simulated image transfers to real patients adds a second research problem. [YCB data](https://ycb-benchmarks.s3.amazonaws.com/index.html) · [MAGICIAN](https://openaccess.thecvf.com/content/CVPR2026/papers/Li_MAGICIAN_Efficient_Long-Term_Planning_with_Imagined_Gaussians_for_Active_Mapping_CVPR_2026_paper.pdf) · [SonoGym](https://sonogym.github.io/)
+
+## What the literature establishes
+
+| Work | What to carry into this experiment |
+| --- | --- |
+| [DINO-WM, ICML 2025](https://proceedings.mlr.press/v267/zhou25t.html) | A predictor can imagine the visual features after a proposed action sequence. Distance to a goal image gives a planner a way to score that sequence. |
+| [PhysiCalWorld, Michigan, Oct. 2026 preprint](https://arxiv.org/html/2610.30125v1) | On Push-T, the authors report 53.3% success for DINO-WM and 62.7% with an interaction clip at 25 execution steps. The released evaluation supplies target and context clips separately. It gives us a reference protocol and a reason to test what happens when the robot has to acquire the clip during the task. [Reproduction manifests](https://github.com/physical-world/physical-world-release/tree/main/reproduce) |
+| [AP-SysID, Dec. 2026 preprint](https://arxiv.org/abs/2612.07122) | Already tests dedicated probing of visually identical objects, includes passive adaptation, and reports real-robot transfer. Use a fixed dedicated probe and online updating as strong controls. |
+| [JaCA, Dec. 2026 preprint](https://arxiv.org/abs/2612.16033) · [LeMémoire, Nov. 2026 preprint](https://arxiv.org/abs/2611.38780) | Both establish that the interaction history can improve planning. Reset memory for each new object and let the passive controller learn from its own goal-directed moves. |
+| [One Touch, Two Futures, Dec. 2026 preprint](https://arxiv.org/abs/2612.11970) | Already evaluates information from contact at a fixed probe cost. Borrow the same-contact control to distinguish useful evidence from a lucky physical displacement. |
+
+The proposed contribution is a reproducible *comparison* on the Michigan Push-T task. Holding the world model and search budget fixed, does a policy that considers the goal and remaining time choose better first contacts than passive adaptation, a fixed probe, or a policy that probes for maximum disagreement? The idea of learning mechanics by pushing has a long history. [Push-Net, RSS 2018](https://www.roboticsproceedings.org/rss14/p24.pdf)
+
+## What we would implement
+
+1. **Build paired scenes.** Use the released Push-T variant for the benchmark. Fix the visible block pose, pusher, target and appearance, vary only the hidden center of mass, and verify that the initial RGB arrays match. Use the same visible goal for both members so the goal cannot give away the dynamics. The evaluator alone can inspect the true poses, mass offset and alternative branches at test time.
+2. **Measure motion from vision.** Segment the T in the overhead RGB image and register its asymmetric outline to a template. Plot the estimated translation and signed rotation over the camera frames. The robot also gets its own pusher position and command. Verify tracking error against simulator pose on development episodes, including partial occlusion. This is a controlled first task for a visual state estimator.
+3. **Learn action-conditioned dynamics.** Fit a compact predictor to training contacts. Inputs are the registered block pose, pusher state, proposed commands and a candidate mass-offset hypothesis. Targets are future observed displacement and rotation. Train over known simulator settings and keep candidate hypotheses on a grid drawn from training settings. At deployment maintain weights over those hypotheses. Give higher weight to hypotheses whose predicted motion agrees with the observed motion, using error scales fitted on validation data. This can remain uncertain after a single contact. The explicit model uses physics labels during training. A released latent model provides a second representation for comparison.
+4. **Decide whether to probe.** Generate a small shared library of reachable first-contact sequences, including goal-directed pushes. For each, imagine the motion under plausible hypotheses, update the hypothesis weights for each imagined observation, and score the best feasible continuation to the goal. Average its cost across imagined outcomes. Charge all approach and contact steps. Execute the chosen action in the real simulator, observe, then replan from the resulting state. Only the learned predictor can explore alternatives for the agent.
+5. **Connect to JEPA.** In a second experiment compare the geometric predictor with a planner operating on learned visual embeddings. First reproduce a released checkpoint on its own unmodified protocol. The published context encoder expects 12 frames sampled at its training stride. For our short paid contacts, train a variable-length context adapter on training prefixes before using one, or keep the published model as an external reference. A first-contact test with a short prefix and an upstream run with a full context clip answer different questions. [Michigan code and checkpoints](https://github.com/physical-world/physical-world-release) · [Paper, methods and appendix](https://arxiv.org/html/2610.30125v1)
+
+## The experiment that decides it
+
+| Controller | First move and later updates |
+| --- | --- |
+| Passive adaptive MPC | Pick the best goal-directed sequence under current beliefs. Update beliefs from every executed contact. |
+| Fixed probe | Perform the same object-relative diagnostic push, then use the identical planner and updates. Also measure a random reachable probe. |
+| Maximum disagreement | Choose the first move whose predicted observable motions vary most across dynamics hypotheses. |
+| Goal-aware probe selection | Choose the move with the best expected placement after a possible observation-dependent follow-up. This policy can go directly to the goal. |
+| Known-physics reference | Give the otherwise matched planner the true mass offset to estimate how much headroom this implementation has. |
+
+**Primary endpoint.** Report closed-loop success at 25, 50 and 75 low-level control steps, with 25 designated primary. Charge repositioning, probing and pushing against the same clock. Use the upstream Push-T success rule for the main result, which checks the pusher and block positions and the block orientation. Track block-only overlap as a secondary measure. Publish matched test seeds and separate the new paired-scene suite from a reproduction on the paper's goal distribution. [Upstream task and success criteria, Appendix B.1](https://arxiv.org/html/2610.30125v1)
+
+**Avoid easy wins.** Use disjoint hidden mass configurations for training, validation and final tests. Include easy translations and starts requiring precise rotation. Use the same observation history, candidate actions, predictor, hypothesis updates and total number of imagined transitions for controller comparisons. Count updates and lookahead branches in that compute budget. Log time per decision. Repeat training over three seeds if resources permit. Estimate a paired 95% interval for success differences by resampling held-out mass configurations with their paired starts intact.
+
+**The revealing control.** Replay the exact same first push from the same start for two controllers. Give one controller the observed response and hold the other's dynamics weights at the prior for that decision. Both see the current block pose for feedback. The difference in their *next* action and eventual success isolates the additional value of updating beliefs about mechanics. An error decomposition by translation, rotation and first-contact choice makes a failed plan explainable.
+
+**Early decision point.** In the first week, verify identical initial images and divergent responses above the tracker's noise floor. Then compare the same controller with and without privileged dynamics on pilot starts. If knowing the dynamics barely changes either action choice or success, examine task difficulty, goal reachability and planner quality on development scenes before training a larger model. If passive adaptation already captures most of the benefit, quantify the budgets and goal types where it does so. That is a useful result with a simpler deployment story.
+
+## Resources and schedule
+
+The official release has simulation code, collection scripts, held-out target manifests and pretrained Push-T checkpoints. Generate a small development set locally and select only the Push-T assets needed for the upstream comparison. The official Pixi environment targets Linux with CUDA 12.8. For scale, the authors report 41 wall-clock hours on four L40S GPUs for the full DINO-based calibrated Push-T training run. The proposed study starts with CPU simulation and a small geometric model and uses frozen checkpoints for the larger comparison. Time a single batched evaluation before setting the full run size. Great Lakes is a possible GPU route with an ARC login and an eligible Slurm account. [Official code](https://github.com/physical-world/physical-world-release) · [Environment specification](https://github.com/physical-world/physical-world-release/blob/main/pixi.toml) · [Published compute, Table A8](https://arxiv.org/html/2610.30125v1) · [U-M access](https://its.umich.edu/advanced-research-computing/high-performance-computing/great-lakes/getting-started)
+
+| Target time at full-time effort | Deliverable | What you should be able to explain |
+| --- | --- | --- |
+| Days 1–3 | Paired rollouts, a visible pose trace, and a no-contact control | How two identical images produce different next observations under the same action |
+| End of week 1 | Matched starts, baseline controller, and known-physics headroom check | When an improved estimate could actually change a decision |
+| Week 2 | Learned dynamics and passive adaptation, evaluated on held-out placements | How image registration, action coordinates and uncertainty enter a rollout |
+| Weeks 3–4 | Paid-probe comparison, first success-versus-budget plot, matched episode replay | How to separate sensing value, physical progress and search compute |
+| Weeks 5–6 | Checkpoint comparison if resources permit, short technical report, demo and reproducibility instructions | Which result survives the strongest baseline and which failures limit the claim |
+
+For the walkthroughs I would keep the implementation readable in dependency order. Proposed modules are `environment.py` for resets, steps and budget accounting, `tracking.py` for masks and registration, `dynamics.py` for prediction and belief updates, `planner.py` for candidate rollouts, and `evaluate.py` for paired comparisons. At each milestone we will trace one saved episode through the new code, inspect one input/output tensor or pose trace, and change one assumption to see how the decision changes.
+
+The portfolio artifact is one side-by-side replay with the same start, a success-versus-budget figure with uncertainty, and a report that another researcher can rerun. A resume claim can then name the task, strongest baseline, number of held-out settings and measured result. A finding that passive feedback wins below a particular budget can be just as precise as a positive gain. The first milestone with recruiting value is the tested benchmark and baseline, expected around week two. The full study is a four-to-six-week target contingent on compute and the pilot.
