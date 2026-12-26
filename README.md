@@ -1,6 +1,43 @@
 # 3D world models for shelf retrieval
 
-Can an agent decide when to change viewpoint, push a blocker, or grasp a requested object? The first milestone studies a smaller question. When a spherical fingertip pushes a box, how far does the box move, and does it bump a nearby target?
+Can an agent decide when to change viewpoint, push a blocker, or grasp a requested object? This project builds from predicting a single push to locating objects from RGB-D and retrieving one in a MuJoCo shelf.
+
+## Milestone 3 — Retrieve the requested object
+
+Give the robot a reference picture of the orange cube or the blue box. Its first observation comes from a wrist-mounted RGB-D camera in front of the shelf. Each turn, it can **look** from the front, left or right, **push** between two shelf coordinates with its fingers closed, or **grasp** at a 3D center with a chosen opening. Every attempt uses one of six actions and returns a fresh wrist observation. A successful grasp must lift the requested object and carry it entirely past the shelf edge with both fingers still in contact. Extracting the other object ends the episode with zero reward.
+
+![Three orange-cube retrievals. The left pane shows the last wrist observation used for a decision. The right pane shows the gripper executing it.](results/retrieval_v0/retrieval.gif)
+
+| Shelf layout | Actions for the orange cube | Orange cube successes (full / grasp-only) | Blue box successes (full / grasp-only) |
+| --- | --- | ---: | ---: |
+| Direct | Grasp | 8/8 · 8/8 | 8/8 · 8/8 |
+| Hidden cube | Look left → grasp | 8/8 · 0/8 | 8/8 · 8/8 |
+| Blocked approach | Push blue box aside → grasp | 8/8 · 0/8 | 8/8 · 8/8 |
+
+On the hidden shelf, the grasp-only policy could not locate the orange cube in its initial view. On the blocked shelf, it located the cube, but the gripper touched the blue box on the way in. On those same shelves, changing just the reference to the blue box made an immediate grasp succeed. Each row uses eight variations of one hand-designed arrangement, with up to 4 mm of position jitter on each horizontal axis and about 2° of yaw in either direction. These trials test the action primitives and goal selection on two known shapes. [Commands, outcomes and simulated durations for all 96 trials](results/retrieval_v0/trials.json)
+
+### Follow one retrieval
+
+1. [gripper.xml](shelf_push/gripper.xml) defines a wrist that moves along three Cartesian axes, a camera mount, and two force-limited fingers. The gripper faces into the shelf. Its camera aims toward the shelf as the wrist moves.
+2. [retrieval.py](shelf_push/retrieval.py) turns one decision into physical motion. For a grasp it approaches from the front, stops if the approach is obstructed, closes the fingers, lifts and withdraws. MuJoCo computes the contact forces that carry the object. At the end, the simulator checks which object is between the fingers and whether it cleared the shelf.
+3. [run_retrieval.py](shelf_push/run_retrieval.py) connects the milestone 2 localizer to a rule-based controller. It identifies the requested color from the reference picture, fits object centers in shelf coordinates from calibrated RGB-D views, and checks the gripper's approach for obstacles. It keeps earlier views across camera moves and measures the scene again after a push. Its decisions use observations and known object sizes. This is the baseline for a future learned planner.
+
+```python
+from shelf_push.retrieval import RetrievalTask
+from shelf_push.run_retrieval import GeometricPolicy
+
+task = RetrievalTask()
+policy = GeometricPolicy()
+obs = task.reset(layout="peek", seed=0, goal="target_cube")
+while not task.done:
+    action = policy.decide(obs)
+    if action is None:  # No view yielded a usable target estimate
+        break
+    obs, reward, done, info = task.step(action)
+    print(action, info["status"], reward)
+```
+
+Run the paired evaluation and render a replay with `python -m shelf_push.run_retrieval --seeds 8 --demo --output data/milestone3`. Run the geometry and retrieval tests with `python -m unittest discover -s tests -v`. Both run on CPU.
 
 ## Milestone 2 — Locate objects from RGB-D
 
@@ -82,7 +119,7 @@ After installing `requirements.txt`, reproduce the fit, checkpoint, metrics and 
 
 [push-v0.npz](datasets/push-v0.npz) contains **96 one-action episodes from 32 simulated layouts**, generated with MuJoCo 3.3.7. Each layout is reset to the same initial state three times. Two pushes approach opposite sides of the blocker's front face. A third passes beside both objects as a no-contact control. The seeded layouts vary the initial object positions, yaw and separation. The splits contain 24 training, four validation and four test layouts.
 
-For this controlled pilot the target is an orange cube, the blocker is a blue box, and the actuator is a scripted, position-controlled spherical fingertip. The collector uses the initial blocker position to place the probe. Two fixed virtual cameras record simultaneous, flat-color RGB and optical-axis depth before the action and after the probe lifts, parks and the objects settle. Multi-view training data are available even when an individual camera cannot see the target. Wrist-mounted sensing, grasp execution and MPC are subsequent experiments. The [project brief](PROJECT_BRIEF.md) describes the larger shelf-search study and its proposed PyBullet benchmark.
+For this controlled pilot the target is an orange cube, the blocker is a blue box, and the actuator is a scripted, position-controlled spherical fingertip. The collector uses the initial blocker position to place the probe. Two fixed virtual cameras record simultaneous, flat-color RGB and optical-axis depth before the action and after the probe lifts, parks and the objects settle. Multi-view training data are available even when an individual camera cannot see the target. Milestone 3 adds wrist-mounted sensing and grasp execution. Model-predictive control is a later experiment. The [project brief](PROJECT_BRIEF.md) describes the larger shelf-search study and its proposed PyBullet benchmark.
 
 ### Inspect one example
 

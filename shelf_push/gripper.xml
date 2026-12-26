@@ -1,0 +1,27 @@
+<!-- Cartesian wrist with a fixed approach direction (+y) and two force-limited jaws. -->
+<mujoco>
+  <worldbody>
+    <body name="wrist" gravcomp="1">
+      <joint name="wrist_x" type="slide" axis="1 0 0" damping="50" armature=".2"/>
+      <joint name="wrist_y" type="slide" axis="0 1 0" damping="50" armature=".2"/>
+      <joint name="wrist_z" type="slide" axis="0 0 1" damping="50" armature=".2"/>
+      <geom name="palm" type="box" size=".080 .011 .013" pos="0 -.048 0" rgba=".25 .25 .26 1"/>
+      <site name="camera_mount" pos="0 .035 .040" size=".004"/>
+      <body name="left_finger" pos="-.009 0 0">
+        <joint name="left_slide" type="slide" axis="-1 0 0" range="0 .066" damping="4" armature=".01"/>
+        <geom name="left_pad" type="box" size=".007 .037 .014" mass=".06" friction="1.4 .005 .001" rgba=".33 .33 .34 1"/>
+      </body>
+      <body name="right_finger" pos=".009 0 0">
+        <joint name="right_slide" type="slide" axis="1 0 0" range="0 .066" damping="4" armature=".01"/>
+        <geom name="right_pad" type="box" size=".007 .037 .014" mass=".06" friction="1.4 .005 .001" rgba=".33 .33 .34 1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position joint="wrist_x" kp="3000" forcerange="-50 50"/>
+    <position joint="wrist_y" kp="3000" forcerange="-50 50"/>
+    <position joint="wrist_z" kp="3000" forcerange="-50 50"/>
+    <position joint="left_slide" kp="420" ctrlrange="0 .066" forcerange="-7 7"/>
+    <position joint="right_slide" kp="420" ctrlrange="0 .066" forcerange="-7 7"/>
+  </actuator>
+</mujoco>

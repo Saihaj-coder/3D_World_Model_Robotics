@@ -1,0 +1,2298 @@
+[
+  {
+    "layout": "direct",
+    "seed": 0,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.1111364856512198,
+            0.05250501523735585,
+            0.02600347741487141
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.087999999999635
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 0,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.1111364856512198,
+            0.05250501523735585,
+            0.02600347741487141
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.087999999999635
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 0,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.11890479192735602,
+            -0.10182994237237661,
+            0.045940270545423566
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.061999999999748
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 0,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.11890479192735602,
+            -0.10182994237237661,
+            0.045940270545423566
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.061999999999748
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 0,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "look",
+        "command": {
+          "station": "left"
+        },
+        "status": "looked",
+        "elapsed_s": 1.416000000000001
+      },
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.2701066492549832,
+            0.16251198614278736,
+            0.025963917466796466
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 7.329999999999669
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 0,
+    "goal": "target_cube",
+    "success": false,
+    "status": "unlocalized",
+    "policy": "grasp_only",
+    "actions": []
+  },
+  {
+    "layout": "peek",
+    "seed": 0,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.12710866104404395,
+            -0.1718424219093481,
+            0.045958399292250776
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.611999999999797
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 0,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.12710866104404395,
+            -0.1718424219093481,
+            0.045958399292250776
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.611999999999797
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 0,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "push",
+        "command": {
+          "start": [
+            0.07907290130158903,
+            -0.09684203902018747,
+            0.034
+          ],
+          "end": [
+            -0.10092709869841096,
+            -0.09684203902018747,
+            0.034
+          ]
+        },
+        "status": "push_executed",
+        "elapsed_s": 5.657999999999572
+      },
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.06112251888271053,
+            0.07749590767111073,
+            0.02600063557034247
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.180000000000796
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 0,
+    "goal": "target_cube",
+    "success": false,
+    "status": "approach_obstructed",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.06376332219484286,
+            0.07735027344880298,
+            0.026002469885932022
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "approach_obstructed",
+        "elapsed_s": 3.2659999999998353
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 0,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.0010729013015890341,
+            -0.09684203902018747,
+            0.04594042865006048
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.9659999999997586
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 0,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.0010729013015890341,
+            -0.09684203902018747,
+            0.04594042865006048
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.9659999999997586
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 1,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.11855418536256841,
+            0.04852397919975461,
+            0.02600356399539346
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.075999999999636
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 1,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.11855418536256841,
+            0.04852397919975461,
+            0.02600356399539346
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.075999999999636
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 1,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.11990695395293884,
+            -0.09639792284800472,
+            0.04594042870360392
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.099999999999744
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 1,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.11990695395293884,
+            -0.09639792284800472,
+            0.04594042870360392
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.099999999999744
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 1,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "look",
+        "command": {
+          "station": "left"
+        },
+        "status": "looked",
+        "elapsed_s": 1.416000000000001
+      },
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.27756703702904334,
+            0.1584982594678245,
+            0.02591229311133624
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 7.327999999999668
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 1,
+    "goal": "target_cube",
+    "success": false,
+    "status": "unlocalized",
+    "policy": "grasp_only",
+    "actions": []
+  },
+  {
+    "layout": "peek",
+    "seed": 1,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.1261169172247497,
+            -0.166436406000542,
+            0.04595782444004047
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.6459999999997934
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 1,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.1261169172247497,
+            -0.166436406000542,
+            0.04595782444004047
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.6459999999997934
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 1,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "push",
+        "command": {
+          "start": [
+            0.07798513163219327,
+            -0.09138229623663723,
+            0.034
+          ],
+          "end": [
+            -0.10201486836780672,
+            -0.09138229623663723,
+            0.034
+          ]
+        },
+        "status": "push_executed",
+        "elapsed_s": 5.6919999999995685
+      },
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.06866793375526127,
+            0.07353029959079253,
+            0.026000813582276898
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.160000000000805
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 1,
+    "goal": "target_cube",
+    "success": false,
+    "status": "approach_obstructed",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.06851680950433406,
+            0.07343593166755782,
+            0.02600144234379792
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "approach_obstructed",
+        "elapsed_s": 3.31399999999983
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 1,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -1.4868367806731217e-05,
+            -0.09138229623663723,
+            0.0459402430179858
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.003999999999754
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 1,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -1.4868367806731217e-05,
+            -0.09138229623663723,
+            0.0459402430179858
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.003999999999754
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 2,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.11175530886843965,
+            0.05080729045000906,
+            0.02600347538520808
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.079999999999636
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 2,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.11175530886843965,
+            0.05080729045000906,
+            0.02600347538520808
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.079999999999636
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 2,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.12190503185925113,
+            -0.10160850128161246,
+            0.045940270545423566
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.069999999999747
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 2,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.12190503185925113,
+            -0.10160850128161246,
+            0.045940270545423566
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.069999999999747
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 2,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "look",
+        "command": {
+          "station": "left"
+        },
+        "status": "looked",
+        "elapsed_s": 1.416000000000001
+      },
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.2706987132059784,
+            0.16081635644244133,
+            0.025963912214785497
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 7.321999999999666
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 2,
+    "goal": "target_cube",
+    "success": false,
+    "status": "unlocalized",
+    "policy": "grasp_only",
+    "actions": []
+  },
+  {
+    "layout": "peek",
+    "seed": 2,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.1240954942504532,
+            -0.17159842225025593,
+            0.0459584220300613
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.6099999999997974
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 2,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.1240954942504532,
+            -0.17159842225025593,
+            0.0459584220300613
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.6099999999997974
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 2,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "push",
+        "command": {
+          "start": [
+            0.07613122318800547,
+            -0.09662201263968898,
+            0.034
+          ],
+          "end": [
+            -0.10386877681199452,
+            -0.09662201263968898,
+            0.034
+          ]
+        },
+        "status": "push_executed",
+        "elapsed_s": 5.659999999999572
+      },
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.061747756854192044,
+            0.07578978146639355,
+            0.026000565795758865
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.168000000000793
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 2,
+    "goal": "target_cube",
+    "success": false,
+    "status": "approach_obstructed",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.06412383047108708,
+            0.07589942675039123,
+            0.02600173778563458
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "approach_obstructed",
+        "elapsed_s": 3.275999999999834
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 2,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.0018687768119945243,
+            -0.09662201263968898,
+            0.045940466435693314
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.9679999999997584
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 2,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.0018687768119945243,
+            -0.09662201263968898,
+            0.045940466435693314
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.9679999999997584
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 3,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.11564735088437045,
+            0.04671966207543914,
+            0.02600345257414542
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.057999999999638
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 3,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.11564735088437045,
+            0.04671966207543914,
+            0.02600345257414542
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.057999999999638
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 3,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.12330798198857618,
+            -0.10209759324910558,
+            0.045853107918632334
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.069999999999747
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 3,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.12330798198857618,
+            -0.10209759324910558,
+            0.045853107918632334
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.069999999999747
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 3,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "look",
+        "command": {
+          "station": "left"
+        },
+        "status": "looked",
+        "elapsed_s": 1.416000000000001
+      },
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.2746355315337547,
+            0.15672596546043147,
+            0.025963912214785497
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 7.305999999999661
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 3,
+    "goal": "target_cube",
+    "success": false,
+    "status": "unlocalized",
+    "policy": "grasp_only",
+    "actions": []
+  },
+  {
+    "layout": "peek",
+    "seed": 3,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.12267874289676856,
+            -0.17210041618460048,
+            0.04595841224482242
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.6019999999997983
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 3,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.12267874289676856,
+            -0.17210041618460048,
+            0.04595841224482242
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.6019999999997983
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 3,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "push",
+        "command": {
+          "start": [
+            0.074974424307017,
+            -0.09710476894162519,
+            0.034
+          ],
+          "end": [
+            -0.10502557569298299,
+            -0.09710476894162519,
+            0.034
+          ]
+        },
+        "status": "push_executed",
+        "elapsed_s": 5.6559999999995725
+      },
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.06565661409231899,
+            0.07174766861866823,
+            0.026000719299977475
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.146000000000784
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 3,
+    "goal": "target_cube",
+    "success": false,
+    "status": "approach_obstructed",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.06791291221867551,
+            0.07165356174269202,
+            0.02600154464027913
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "approach_obstructed",
+        "elapsed_s": 3.2799999999998337
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 3,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.0030255756929829965,
+            -0.09710476894162519,
+            0.045940466435693314
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.9659999999997586
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 3,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.0030255756929829965,
+            -0.09710476894162519,
+            0.045940466435693314
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.9659999999997586
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 4,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.11164137557234052,
+            0.05084925872935868,
+            0.026003504404720438
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.077999999999636
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 4,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.11164137557234052,
+            0.05084925872935868,
+            0.026003504404720438
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.077999999999636
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 4,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.1164509491612904,
+            -0.09991823812244584,
+            0.045940270545423566
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.069999999999747
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 4,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.1164509491612904,
+            -0.09991823812244584,
+            0.045940270545423566
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.069999999999747
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 4,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "look",
+        "command": {
+          "station": "left"
+        },
+        "status": "looked",
+        "elapsed_s": 1.416000000000001
+      },
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.27065015774286993,
+            0.16085146874959566,
+            0.02596389373674483
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 7.319999999999665
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 4,
+    "goal": "target_cube",
+    "success": false,
+    "status": "unlocalized",
+    "policy": "grasp_only",
+    "actions": []
+  },
+  {
+    "layout": "peek",
+    "seed": 4,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.1295359015085296,
+            -0.1698925398088408,
+            0.04595783506188029
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.629999999999795
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 4,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.1295359015085296,
+            -0.1698925398088408,
+            0.04595783506188029
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.629999999999795
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 4,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "push",
+        "command": {
+          "start": [
+            0.08185995859432678,
+            -0.09488481392614008,
+            0.034
+          ],
+          "end": [
+            -0.09814004140567321,
+            -0.09488481392614008,
+            0.034
+          ]
+        },
+        "status": "push_executed",
+        "elapsed_s": 5.669999999999571
+      },
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.06164981999250217,
+            0.07584389765211445,
+            0.02600064952524043
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.168000000000798
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 4,
+    "goal": "target_cube",
+    "success": false,
+    "status": "approach_obstructed",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.05750403233604322,
+            0.052020978739119254,
+            0.027063586711012774
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "approach_obstructed",
+        "elapsed_s": 3.269999999999835
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 4,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.003859958594326781,
+            -0.09488481392614008,
+            0.04594035307879483
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.979999999999757
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 4,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.003859958594326781,
+            -0.09488481392614008,
+            0.04594035307879483
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.979999999999757
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 5,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.11331576086690198,
+            0.046440955850756256,
+            0.025895496942319886
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.051999999999639
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 5,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.11331576086690198,
+            0.046440955850756256,
+            0.025895496942319886
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.051999999999639
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 5,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.11752917550310758,
+            -0.09754964308205565,
+            0.045940257105471456
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.087999999999745
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 5,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.11752917550310758,
+            -0.09754964308205565,
+            0.045940257105471456
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.087999999999745
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 5,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "look",
+        "command": {
+          "station": "left"
+        },
+        "status": "looked",
+        "elapsed_s": 1.416000000000001
+      },
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.27230432109891956,
+            0.1564309205834728,
+            0.025966008324585493
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 7.295999999999657
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 5,
+    "goal": "target_cube",
+    "success": false,
+    "status": "unlocalized",
+    "policy": "grasp_only",
+    "actions": []
+  },
+  {
+    "layout": "peek",
+    "seed": 5,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.12846357152922844,
+            -0.1674809451519121,
+            0.045957890826789354
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.6439999999997936
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 5,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.12846357152922844,
+            -0.1674809451519121,
+            0.045957890826789354
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.6439999999997936
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 5,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "push",
+        "command": {
+          "start": [
+            0.0804787673057663,
+            -0.09246541040460199,
+            0.034
+          ],
+          "end": [
+            -0.0995212326942337,
+            -0.09246541040460199,
+            0.034
+          ]
+        },
+        "status": "push_executed",
+        "elapsed_s": 5.685999999999569
+      },
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.06327909795686419,
+            0.0714457801305002,
+            0.02582392973254485
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.142000000000796
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 5,
+    "goal": "target_cube",
+    "success": false,
+    "status": "approach_obstructed",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.06322925749386236,
+            0.07101828569180106,
+            0.027284425642684247
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "approach_obstructed",
+        "elapsed_s": 3.295999999999832
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 5,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.0024787673057662875,
+            -0.09246541040460199,
+            0.045940315293162
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.9959999999997553
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 5,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.0024787673057662875,
+            -0.09246541040460199,
+            0.045940315293162
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.9959999999997553
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 6,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.11395477496967632,
+            0.05388661208212096,
+            0.02589561835790443
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.103999999999633
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 6,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.11395477496967632,
+            0.05388661208212096,
+            0.02589561835790443
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.103999999999633
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 6,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.11968104481876993,
+            -0.10125968236588213,
+            0.045940270545423566
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.067999999999747
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 6,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.11968104481876993,
+            -0.10125968236588213,
+            0.045940270545423566
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.067999999999747
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 6,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "look",
+        "command": {
+          "station": "left"
+        },
+        "status": "looked",
+        "elapsed_s": 1.416000000000001
+      },
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.27298080477723274,
+            0.1639549299624486,
+            0.025956813637081785
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 7.347999999999675
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 6,
+    "goal": "target_cube",
+    "success": false,
+    "status": "unlocalized",
+    "policy": "grasp_only",
+    "actions": []
+  },
+  {
+    "layout": "peek",
+    "seed": 6,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.12634732195211315,
+            -0.17126802533301122,
+            0.04595908024573877
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.613999999999797
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 6,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.12634732195211315,
+            -0.17126802533301122,
+            0.04595908024573877
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.613999999999797
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 6,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "push",
+        "command": {
+          "start": [
+            0.07830295373510396,
+            -0.09625810098041365,
+            0.034
+          ],
+          "end": [
+            -0.10169704626489603,
+            -0.09625810098041365,
+            0.034
+          ]
+        },
+        "status": "push_executed",
+        "elapsed_s": 5.659999999999572
+      },
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.06397584244928212,
+            0.07890439348794366,
+            0.026000736831237974
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.192000000000801
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 6,
+    "goal": "target_cube",
+    "success": false,
+    "status": "approach_obstructed",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.064423940927386,
+            0.07872299213923653,
+            0.025902201456531437
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "approach_obstructed",
+        "elapsed_s": 3.275999999999834
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 6,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.00030295373510395667,
+            -0.09625810098041365,
+            0.045940466435693314
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.969999999999758
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 6,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.00030295373510395667,
+            -0.09625810098041365,
+            0.045940466435693314
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.969999999999758
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 7,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.11280144496919936,
+            0.04839830024119764,
+            0.02600370069375303
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.0659999999996375
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 7,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.11280144496919936,
+            0.04839830024119764,
+            0.02600370069375303
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.0659999999996375
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 7,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.11900283858019503,
+            -0.09681400427408471,
+            0.04594032297643398
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.097999999999744
+      }
+    ]
+  },
+  {
+    "layout": "direct",
+    "seed": 7,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            -0.11900283858019503,
+            -0.09681400427408471,
+            0.04594032297643398
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.097999999999744
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 7,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "look",
+        "command": {
+          "station": "left"
+        },
+        "status": "looked",
+        "elapsed_s": 1.416000000000001
+      },
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.2718005207026733,
+            0.1584023460560593,
+            0.02596823015879117
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 7.307999999999661
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 7,
+    "goal": "target_cube",
+    "success": false,
+    "status": "unlocalized",
+    "policy": "grasp_only",
+    "actions": []
+  },
+  {
+    "layout": "peek",
+    "seed": 7,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.12699833627593513,
+            -0.16678455644973197,
+            0.04595782372548488
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.647999999999793
+      }
+    ]
+  },
+  {
+    "layout": "peek",
+    "seed": 7,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.12699833627593513,
+            -0.16678455644973197,
+            0.04595782372548488
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 3.647999999999793
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 7,
+    "goal": "target_cube",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "push",
+        "command": {
+          "start": [
+            0.07922173291254801,
+            -0.09179691275936737,
+            0.034
+          ],
+          "end": [
+            -0.10077826708745198,
+            -0.09179691275936737,
+            0.034
+          ]
+        },
+        "status": "push_executed",
+        "elapsed_s": 5.689999999999569
+      },
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.06279609799656924,
+            0.07343464987381389,
+            0.026000726793599778
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "retrieved",
+        "elapsed_s": 5.154000000000802
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 7,
+    "goal": "target_cube",
+    "success": false,
+    "status": "approach_obstructed",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.06363628395766709,
+            0.07363111128157669,
+            0.02600323629247656
+          ],
+          "opening_m": 0.07200000000000001
+        },
+        "status": "approach_obstructed",
+        "elapsed_s": 3.305999999999831
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 7,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "geometric",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.0012217329125480166,
+            -0.09179691275936737,
+            0.045940277507529166
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.001999999999755
+      }
+    ]
+  },
+  {
+    "layout": "blocked",
+    "seed": 7,
+    "goal": "blocker",
+    "success": true,
+    "status": "retrieved",
+    "policy": "grasp_only",
+    "actions": [
+      {
+        "action": "grasp",
+        "command": {
+          "center": [
+            0.0012217329125480166,
+            -0.09179691275936737,
+            0.045940277507529166
+          ],
+          "opening_m": 0.128
+        },
+        "status": "retrieved",
+        "elapsed_s": 4.001999999999755
+      }
+    ]
+  }
+]
