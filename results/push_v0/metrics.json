@@ -1,0 +1,159 @@
+{
+  "selected_alpha": 0.03,
+  "validation_trials": [
+    {
+      "alpha": 0.001,
+      "status": "converged",
+      "iterations": 421,
+      "validation_endpoint_mm": 9.037526675993897
+    },
+    {
+      "alpha": 0.03,
+      "status": "converged",
+      "iterations": 368,
+      "validation_endpoint_mm": 8.419166026710407
+    },
+    {
+      "alpha": 0.3,
+      "status": "solver_warning",
+      "detail": "lbfgs failed to converge after 91 iteration(s) (status=2):\nABNORMAL: \n\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html"
+    }
+  ],
+  "versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.7"
+  },
+  "splits": {
+    "train": {
+      "layouts": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "episodes": 72
+    },
+    "validation": {
+      "layouts": [
+        6,
+        14,
+        22,
+        30
+      ],
+      "episodes": 12
+    },
+    "test": {
+      "layouts": [
+        7,
+        15,
+        23,
+        31
+      ],
+      "episodes": 12
+    }
+  },
+  "test": {
+    "stationary": {
+      "all": {
+        "n": 12,
+        "box_mm": 66.78788608034155,
+        "target_mm": 32.564495527538725,
+        "mean_mm": 49.67619080394014
+      },
+      "contact": {
+        "n": 8,
+        "box_mm": 100.1801041315871,
+        "target_mm": 48.84597458029032,
+        "mean_mm": 74.5130393559387
+      },
+      "miss": {
+        "n": 4,
+        "box_mm": 0.0034499778504212845,
+        "target_mm": 0.001537422035535231,
+        "mean_mm": 0.002493699942978258
+      }
+    },
+    "box_only": {
+      "all": {
+        "n": 12,
+        "box_mm": 5.204110392857278,
+        "target_mm": 32.564495527538725,
+        "mean_mm": 18.884302960198003
+      },
+      "contact": {
+        "n": 8,
+        "box_mm": 7.806165589246734,
+        "target_mm": 48.84597458029032,
+        "mean_mm": 28.326070084768524
+      },
+      "miss": {
+        "n": 4,
+        "box_mm": 7.836965958194061e-11,
+        "target_mm": 0.001537422035535231,
+        "mean_mm": 0.0007687110569524453
+      }
+    },
+    "action_mean": {
+      "all": {
+        "n": 12,
+        "box_mm": 5.204110392857278,
+        "target_mm": 15.672112435438834,
+        "mean_mm": 10.438111414148056
+      },
+      "contact": {
+        "n": 8,
+        "box_mm": 7.806165589246734,
+        "target_mm": 23.5073074972069,
+        "mean_mm": 15.656736543226817
+      },
+      "miss": {
+        "n": 4,
+        "box_mm": 7.836965958194061e-11,
+        "target_mm": 0.0017223119026989167,
+        "mean_mm": 0.0008611559905342881
+      }
+    },
+    "state_action_mlp": {
+      "all": {
+        "n": 12,
+        "box_mm": 5.485653298191548,
+        "target_mm": 8.819167744306593,
+        "mean_mm": 7.15241052124907
+      },
+      "contact": {
+        "n": 8,
+        "box_mm": 7.392996626135501,
+        "target_mm": 11.783666050862008,
+        "mean_mm": 9.588331338498755
+      },
+      "miss": {
+        "n": 4,
+        "box_mm": 1.6709666423036396,
+        "target_mm": 2.890171131195772,
+        "mean_mm": 2.280568886749706
+      }
+    }
+  }
+}
