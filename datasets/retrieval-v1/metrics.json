@@ -1,0 +1,83 @@
+{
+  "train": {
+    "layouts": 48,
+    "sequences": 576,
+    "transitions": 1248,
+    "hidden_cube_front_layouts": 25,
+    "actions": {
+      "grasp": 576,
+      "look": 384,
+      "push": 288
+    },
+    "outcomes": {
+      "retrieved": 244,
+      "looked": 384,
+      "push_executed": 252,
+      "empty_grasp": 96,
+      "approach_obstructed": 272
+    },
+    "unique_pushes": 144,
+    "pushes_moving_box_gt5mm": 78,
+    "pushes_moving_both_gt5mm": 24,
+    "pushes_moving_neither_gt5mm": 66
+  },
+  "validation": {
+    "layouts": 8,
+    "sequences": 96,
+    "transitions": 208,
+    "hidden_cube_front_layouts": 4,
+    "actions": {
+      "grasp": 96,
+      "look": 64,
+      "push": 48
+    },
+    "outcomes": {
+      "retrieved": 48,
+      "looked": 64,
+      "push_executed": 40,
+      "empty_grasp": 16,
+      "approach_obstructed": 40
+    },
+    "unique_pushes": 24,
+    "pushes_moving_box_gt5mm": 12,
+    "pushes_moving_both_gt5mm": 3,
+    "pushes_moving_neither_gt5mm": 12
+  },
+  "test": {
+    "layouts": 8,
+    "sequences": 96,
+    "transitions": 208,
+    "hidden_cube_front_layouts": 5,
+    "actions": {
+      "grasp": 96,
+      "look": 64,
+      "push": 48
+    },
+    "outcomes": {
+      "approach_obstructed": 52,
+      "looked": 64,
+      "push_executed": 44,
+      "empty_grasp": 16,
+      "retrieved": 32
+    },
+    "unique_pushes": 24,
+    "pushes_moving_box_gt5mm": 14,
+    "pushes_moving_both_gt5mm": 5,
+    "pushes_moving_neither_gt5mm": 10
+  },
+  "validation_curve": {
+    "stationary_mm": 44.09,
+    "action_only_mm_by_train_layouts": {
+      "8": 31.88,
+      "16": 30.11,
+      "24": 30.4,
+      "48": 29.4
+    },
+    "rgbd_action_mm_by_train_layouts": {
+      "8": 38.21,
+      "16": 31.68,
+      "24": 31.97,
+      "48": 29.87
+    }
+  }
+}

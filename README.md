@@ -2,6 +2,41 @@
 
 Can an agent decide when to change viewpoint, push a blocker, or grasp a requested object? This project builds from predicting a single push to locating objects from RGB-D and retrieving one in a MuJoCo shelf.
 
+## Milestone 4 — Collect sequences for the visual world model
+
+The [retrieval-v1 dataset](datasets/retrieval-v1) contains **1,664 transitions in 768 short sequences from 64 layouts**. Each sequence requests one of two cuboids. Four arrangement families vary separation and occlusion. Each layout samples object dimensions, masses at fixed density, positions, and yaw. For each goal we reset the same layout six times to try alternative actions. On training layout 0, after the same camera move, a forward push moved the blue box 142 mm and the orange cube 103 mm. A lateral push moved the box 152 mm and left the cube still. The missed push moved neither object appreciably.
+
+| Split | Layouts | Transitions | Distinct pushes | Pushes moving both objects >5 mm | Initially fully hidden orange cubes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Train | 48 | 1,248 | 144 | 24 | 25 |
+| Validation | 8 | 208 | 24 | 3 | 4 |
+| Test | 8 | 208 | 24 | 5 | 5 |
+
+All branches, requests and frames from a layout share a split. Physical pushes are repeated for both goals, so motion fits and counts use one copy. The scripts include successful extractions, obstructed approaches, empty grasps and pushes through free space. Each sequence ends after its grasp attempt, even when the simulator would permit a retry. The scripts use simulator poses to aim exploration commands. At training time the predictor can read the current observation and the command, and the simulator poses supply the target displacement.
+
+### Read one push as a training example
+
+```python
+import numpy as np
+
+with np.load("datasets/retrieval-v1/train.npz") as d:
+    i = np.flatnonzero((d["seed"] == 0) & (d["goal"] == "target_cube") &
+                       (d["action"] == "push") & (d["branch"] == "forward"))[0]
+    rgb, depth = d["rgb"][i, 0], d["depth_mm"][i, 0]
+    K, camera = d["K"], d["world_from_camera"][i, 0]
+    start, end = d["action_params"][i, :6].reshape(2, 3)
+    before, after = d["label_object_pose"][i, :, :, :3]
+    print("Observed displacement per object (m)", after - before)
+```
+
+In milestone 5, the encoder can turn the before RGB into features, and depth and camera calibration can place those features in shelf coordinates. The predictor will take that scene description and a candidate push and predict both objects' motion. The recorded after pose lets us score the prediction even when an object disappears behind its neighbor.
+
+**File guide.** Each split is one compressed NumPy archive. A row represents one action. Sensor arrays have a before/after axis immediately after the row index. RGB is uint8 at 96 × 128, depth is uint16 optical-axis millimeters, and calibration maps camera coordinates to shelf coordinates. Wrist XYZ and jaw gap are in meters. The action vector stores start XYZ and end XYZ for pushes, or center XYZ and opening in the seventh element for grasps. Looks use the separate `look_station` field. `ref_{seed}_{goal}` stores the reference crop. The `objects` array names the order of privileged pose and half-size labels. A pose contains XYZ in meters followed by a wxyz quaternion. Group rows by seed, branch and goal and sort by step to recover a trajectory.
+
+**First learning curve.** A ridge regression uses the push command and each object's median visible 3D point relative to the push start, plus its visible pixel count. Mean validation displacement error across objects was 38.21, 31.68, 31.97 and 29.87 mm with 8, 16, 24 and 48 training layouts. At 48 layouts, predicting zero motion gave 44.09 mm and fitting the command alone gave 29.40 mm. These 24 validation pushes give us a baseline. The current visual features have yet to show an advantage, and broader contact and miss variation would help test what the camera adds. [Metrics and outcome counts](datasets/retrieval-v1/metrics.json)
+
+Generate a fresh copy with `python -m shelf_push.collect_retrieval data/retrieval-v1 --layouts 64`. Verify resets, sequence continuity, goals, splits and the validation curve with `python -m shelf_push.check_retrieval_data data/retrieval-v1`. [Collector and action scripts](shelf_push/collect_retrieval.py) · [Verifier and baseline](shelf_push/check_retrieval_data.py)
+
 ## Milestone 3 — Retrieve the requested object
 
 Give the robot a reference picture of the orange cube or the blue box. Its first observation comes from a wrist-mounted RGB-D camera in front of the shelf. Each turn, it can **look** from the front, left or right, **push** between two shelf coordinates with its fingers closed, or **grasp** at a 3D center with a chosen opening. Every attempt uses one of six actions and returns a fresh wrist observation. A successful grasp must lift the requested object and carry it entirely past the shelf edge with both fingers still in contact. Extracting the other object ends the episode with zero reward.

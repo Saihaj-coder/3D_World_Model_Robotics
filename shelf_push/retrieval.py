@@ -51,10 +51,20 @@ class Observation:
     remaining: int
 
 
-def retrieval_model():
-    # Keep exactly the same shelf, colors, objects and physics as the push pilot.
+def retrieval_model(half_sizes=None):
+    # Reuse the pilot shelf and preserve object density when varying cuboid dimensions.
     base = ET.parse(Path(__file__).with_name("scene.xml")).getroot()
     world = base.find("worldbody")
+    for name, size in (half_sizes or {}).items():
+        size = np.asarray(size, dtype=float)
+        if size.shape != (3,) or not np.isfinite(size).all() or np.any(size <= 0):
+            raise ValueError("Object half-sizes must be three positive lengths in meters")
+        body = world.find(f"body[@name='{OBJECT_BODY[name]}']")
+        geom = body.find("geom")
+        original = np.fromstring(geom.get("size"), sep=" ")
+        geom.set("mass", str(float(geom.get("mass")) * np.prod(size / original)))
+        geom.set("size", " ".join(map(str, size)))
+        body.set("pos", " ".join([*body.get("pos").split()[:2], str(size[2])]))
     world.remove(world.find("body[@name='pusher']"))
     gripper = ET.parse(Path(__file__).with_name("gripper.xml")).getroot()
     world.append(gripper.find("worldbody/body"))
@@ -62,10 +72,12 @@ def retrieval_model():
     return mujoco.MjModel.from_xml_string(ET.tostring(base, encoding="unicode"))
 
 
-def reference_crop(name):
+def reference_crop(name, half_size=None):
     """Photograph the requested object in isolation, independent of the episode."""
     base = ET.parse(Path(__file__).with_name("scene.xml"))
     geom = base.find(f".//geom[@name='{name}']")
+    if half_size is not None:
+        geom.set("size", " ".join(map(str, half_size)))
     reference = ET.Element("mujoco")
     ET.SubElement(reference, "worldbody").append(geom)
     model = mujoco.MjModel.from_xml_string(ET.tostring(reference, encoding="unicode"))
@@ -85,25 +97,28 @@ def shelf_point(value):
 
 
 class RetrievalTask:
-    def __init__(self, budget=6, frame_callback=None):
+    def __init__(self, budget=6, frame_callback=None, half_sizes=None):
         if type(budget) is not int or budget < 1:
             raise ValueError("budget must be a positive integer")
         self.budget = budget
         self.frame_callback = frame_callback
-        self.model = retrieval_model()
+        self.model = retrieval_model(half_sizes)
         self.data = mujoco.MjData(self.model)
         self.jaws = tuple(self.model.geom(name).id for name in ("left_pad", "right_pad"))
         self.hand = set((*self.jaws, self.model.geom("palm").id))
         self.objects = {self.model.geom(name).id: name for name in OBJECT_BODY}
-        self.references = {name: reference_crop(name) for name in OBJECT_BODY}
+        self.references = {name: reference_crop(name, (half_sizes or {}).get(name)) for name in OBJECT_BODY}
         self.done = True
 
-    def reset(self, layout="direct", seed=0, goal="target_cube"):
+    def reset(self, layout="direct", seed=0, goal="target_cube", *, layout_xy=None):
         if layout not in LAYOUTS or goal not in OBJECT_BODY:
             raise ValueError("Unknown layout or requested object")
+        xy_centers = np.asarray(LAYOUTS[layout] if layout_xy is None else layout_xy, dtype=float)
+        if xy_centers.shape != (2, 2) or not np.isfinite(xy_centers).all():
+            raise ValueError("Expected an XY center for the blocker and target")
         mujoco.mj_resetData(self.model, self.data)
         rng = np.random.default_rng(seed)
-        for name, xy in zip(("box", "target"), LAYOUTS[layout]):
+        for name, xy in zip(("box", "target"), xy_centers):
             pose = self.data.joint(name + "_joint").qpos
             pose[:2] = np.array(xy) + rng.uniform(-.004, .004, 2)
             yaw = rng.uniform(-.035, .035)
