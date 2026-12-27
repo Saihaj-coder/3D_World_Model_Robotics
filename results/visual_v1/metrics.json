@@ -1,0 +1,495 @@
+{
+  "action": {
+    "validation_loss": 0.15311746299266815,
+    "epoch": 280,
+    "validation": {
+      "look": {
+        "count": 16,
+        "motion_mm": 0.007704093586653471,
+        "object_errors_mm": [
+          0.007704093120992184,
+          0.007704093120992184
+        ],
+        "stationary_mm": 0.007704093586653471,
+        "visibility_accuracy": 1.0,
+        "copy_visibility_accuracy": 0.75
+      },
+      "push": {
+        "count": 24,
+        "motion_mm": 23.34234619140625,
+        "object_errors_mm": [
+          26.992782592773438,
+          19.691904067993164
+        ],
+        "stationary_mm": 44.09244155883789,
+        "visibility_accuracy": 0.9583333134651184,
+        "copy_visibility_accuracy": 0.9583333134651184,
+        "cube_moved_count": 3,
+        "moving_cube_error_mm": 76.71373748779297
+      },
+      "grasp": {
+        "count": 96,
+        "motion_mm": 62.14039611816406,
+        "object_errors_mm": [
+          55.860565185546875,
+          68.42021942138672
+        ],
+        "stationary_mm": 102.9774398803711,
+        "visibility_accuracy": 0.8541666865348816,
+        "copy_visibility_accuracy": 0.7239583134651184,
+        "success_accuracy": 0.875,
+        "success_prevalence": 0.5
+      }
+    },
+    "test": {
+      "look": {
+        "count": 16,
+        "motion_mm": 0.007704093586653471,
+        "object_errors_mm": [
+          0.007704093120992184,
+          0.007704093120992184
+        ],
+        "stationary_mm": 0.007704093586653471,
+        "visibility_accuracy": 1.0,
+        "copy_visibility_accuracy": 0.6875
+      },
+      "push": {
+        "count": 24,
+        "motion_mm": 24.4266414642334,
+        "object_errors_mm": [
+          36.5729866027832,
+          12.28029727935791
+        ],
+        "stationary_mm": 41.45773696899414,
+        "visibility_accuracy": 0.8958333134651184,
+        "copy_visibility_accuracy": 0.8958333134651184,
+        "cube_moved_count": 5,
+        "moving_cube_error_mm": 28.052587509155273
+      },
+      "grasp": {
+        "count": 96,
+        "motion_mm": 76.29428100585938,
+        "object_errors_mm": [
+          74.4933090209961,
+          78.09528350830078
+        ],
+        "stationary_mm": 69.70359802246094,
+        "visibility_accuracy": 0.6979166865348816,
+        "copy_visibility_accuracy": 0.8177083134651184,
+        "success_accuracy": 0.7083333134651184,
+        "success_prevalence": 0.3333333432674408
+      }
+    }
+  },
+  "geometry": {
+    "validation_loss": 0.08729494363069534,
+    "epoch": 265,
+    "validation": {
+      "look": {
+        "count": 16,
+        "motion_mm": 0.007704093586653471,
+        "object_errors_mm": [
+          0.007704093120992184,
+          0.007704093120992184
+        ],
+        "stationary_mm": 0.007704093586653471,
+        "visibility_accuracy": 1.0,
+        "copy_visibility_accuracy": 0.75
+      },
+      "push": {
+        "count": 24,
+        "motion_mm": 20.985902786254883,
+        "object_errors_mm": [
+          30.928442001342773,
+          11.043365478515625
+        ],
+        "stationary_mm": 44.09244155883789,
+        "visibility_accuracy": 0.9583333134651184,
+        "copy_visibility_accuracy": 0.9583333134651184,
+        "cube_moved_count": 3,
+        "moving_cube_error_mm": 25.85125732421875
+      },
+      "grasp": {
+        "count": 96,
+        "motion_mm": 42.284278869628906,
+        "object_errors_mm": [
+          43.88104248046875,
+          40.6875114440918
+        ],
+        "stationary_mm": 102.9774398803711,
+        "visibility_accuracy": 0.9739583134651184,
+        "copy_visibility_accuracy": 0.7239583134651184,
+        "success_accuracy": 0.96875,
+        "success_prevalence": 0.5
+      }
+    },
+    "test": {
+      "look": {
+        "count": 16,
+        "motion_mm": 0.007704093586653471,
+        "object_errors_mm": [
+          0.007704093120992184,
+          0.007704093120992184
+        ],
+        "stationary_mm": 0.007704093586653471,
+        "visibility_accuracy": 1.0,
+        "copy_visibility_accuracy": 0.6875
+      },
+      "push": {
+        "count": 24,
+        "motion_mm": 24.1063289642334,
+        "object_errors_mm": [
+          35.90629577636719,
+          12.30636215209961
+        ],
+        "stationary_mm": 41.45773696899414,
+        "visibility_accuracy": 0.8958333134651184,
+        "copy_visibility_accuracy": 0.8958333134651184,
+        "cube_moved_count": 5,
+        "moving_cube_error_mm": 12.930315971374512
+      },
+      "grasp": {
+        "count": 96,
+        "motion_mm": 58.58173751831055,
+        "object_errors_mm": [
+          85.70366668701172,
+          31.459814071655273
+        ],
+        "stationary_mm": 69.70359802246094,
+        "visibility_accuracy": 0.875,
+        "copy_visibility_accuracy": 0.8177083134651184,
+        "success_accuracy": 0.7916666865348816,
+        "success_prevalence": 0.3333333432674408
+      }
+    }
+  },
+  "flat": {
+    "validation_loss": 0.0838114321231842,
+    "epoch": 255,
+    "validation": {
+      "look": {
+        "count": 16,
+        "motion_mm": 0.007704093586653471,
+        "object_errors_mm": [
+          0.007704093120992184,
+          0.007704093120992184
+        ],
+        "stationary_mm": 0.007704093586653471,
+        "visibility_accuracy": 1.0,
+        "copy_visibility_accuracy": 0.75
+      },
+      "push": {
+        "count": 24,
+        "motion_mm": 22.334646224975586,
+        "object_errors_mm": [
+          31.95176887512207,
+          12.71752643585205
+        ],
+        "stationary_mm": 44.09244155883789,
+        "visibility_accuracy": 0.9583333134651184,
+        "copy_visibility_accuracy": 0.9583333134651184,
+        "cube_moved_count": 3,
+        "moving_cube_error_mm": 32.61751937866211
+      },
+      "grasp": {
+        "count": 96,
+        "motion_mm": 45.72209167480469,
+        "object_errors_mm": [
+          46.69590759277344,
+          44.74826431274414
+        ],
+        "stationary_mm": 102.9774398803711,
+        "visibility_accuracy": 0.9583333134651184,
+        "copy_visibility_accuracy": 0.7239583134651184,
+        "success_accuracy": 0.96875,
+        "success_prevalence": 0.5
+      }
+    },
+    "test": {
+      "look": {
+        "count": 16,
+        "motion_mm": 0.007704093586653471,
+        "object_errors_mm": [
+          0.007704093120992184,
+          0.007704093120992184
+        ],
+        "stationary_mm": 0.007704093586653471,
+        "visibility_accuracy": 1.0,
+        "copy_visibility_accuracy": 0.6875
+      },
+      "push": {
+        "count": 24,
+        "motion_mm": 22.720216751098633,
+        "object_errors_mm": [
+          32.726436614990234,
+          12.714004516601562
+        ],
+        "stationary_mm": 41.45773696899414,
+        "visibility_accuracy": 0.8958333134651184,
+        "copy_visibility_accuracy": 0.8958333134651184,
+        "cube_moved_count": 5,
+        "moving_cube_error_mm": 20.79122543334961
+      },
+      "grasp": {
+        "count": 96,
+        "motion_mm": 65.28163146972656,
+        "object_errors_mm": [
+          86.2794418334961,
+          44.283817291259766
+        ],
+        "stationary_mm": 69.70359802246094,
+        "visibility_accuracy": 0.84375,
+        "copy_visibility_accuracy": 0.8177083134651184,
+        "success_accuracy": 0.7916666865348816,
+        "success_prevalence": 0.3333333432674408
+      }
+    }
+  },
+  "graph": {
+    "validation_loss": 0.0763988196849823,
+    "epoch": 165,
+    "validation": {
+      "look": {
+        "count": 16,
+        "motion_mm": 0.007704093586653471,
+        "object_errors_mm": [
+          0.007704093120992184,
+          0.007704093120992184
+        ],
+        "stationary_mm": 0.007704093586653471,
+        "visibility_accuracy": 1.0,
+        "copy_visibility_accuracy": 0.75
+      },
+      "push": {
+        "count": 24,
+        "motion_mm": 20.66811180114746,
+        "object_errors_mm": [
+          29.6510066986084,
+          11.685219764709473
+        ],
+        "stationary_mm": 44.09244155883789,
+        "visibility_accuracy": 0.9583333134651184,
+        "copy_visibility_accuracy": 0.9583333134651184,
+        "cube_moved_count": 3,
+        "moving_cube_error_mm": 31.891504287719727
+      },
+      "grasp": {
+        "count": 96,
+        "motion_mm": 36.521968841552734,
+        "object_errors_mm": [
+          40.21864318847656,
+          32.82529830932617
+        ],
+        "stationary_mm": 102.9774398803711,
+        "visibility_accuracy": 0.9427083134651184,
+        "copy_visibility_accuracy": 0.7239583134651184,
+        "success_accuracy": 0.9479166865348816,
+        "success_prevalence": 0.5
+      }
+    },
+    "test": {
+      "look": {
+        "count": 16,
+        "motion_mm": 0.007704093586653471,
+        "object_errors_mm": [
+          0.007704093120992184,
+          0.007704093120992184
+        ],
+        "stationary_mm": 0.007704093586653471,
+        "visibility_accuracy": 1.0,
+        "copy_visibility_accuracy": 0.6875
+      },
+      "push": {
+        "count": 24,
+        "motion_mm": 23.356019973754883,
+        "object_errors_mm": [
+          35.36887741088867,
+          11.343162536621094
+        ],
+        "stationary_mm": 41.45773696899414,
+        "visibility_accuracy": 0.8958333134651184,
+        "copy_visibility_accuracy": 0.8958333134651184,
+        "cube_moved_count": 5,
+        "moving_cube_error_mm": 26.342422485351562
+      },
+      "grasp": {
+        "count": 96,
+        "motion_mm": 61.45035934448242,
+        "object_errors_mm": [
+          88.12225341796875,
+          34.77846145629883
+        ],
+        "stationary_mm": 69.70359802246094,
+        "visibility_accuracy": 0.8385416865348816,
+        "copy_visibility_accuracy": 0.8177083134651184,
+        "success_accuracy": 0.8020833134651184,
+        "success_prevalence": 0.3333333432674408
+      }
+    }
+  },
+  "graph_geometry": {
+    "validation_loss": 0.09891611337661743,
+    "epoch": 125,
+    "validation": {
+      "look": {
+        "count": 16,
+        "motion_mm": 0.007704093586653471,
+        "object_errors_mm": [
+          0.007704093120992184,
+          0.007704093120992184
+        ],
+        "stationary_mm": 0.007704093586653471,
+        "visibility_accuracy": 1.0,
+        "copy_visibility_accuracy": 0.75
+      },
+      "push": {
+        "count": 24,
+        "motion_mm": 23.995651245117188,
+        "object_errors_mm": [
+          32.00392532348633,
+          15.9873685836792
+        ],
+        "stationary_mm": 44.09244155883789,
+        "visibility_accuracy": 0.9583333134651184,
+        "copy_visibility_accuracy": 0.9583333134651184,
+        "cube_moved_count": 3,
+        "moving_cube_error_mm": 35.98934555053711
+      },
+      "grasp": {
+        "count": 96,
+        "motion_mm": 45.41115188598633,
+        "object_errors_mm": [
+          45.98068618774414,
+          44.841617584228516
+        ],
+        "stationary_mm": 102.9774398803711,
+        "visibility_accuracy": 0.9479166865348816,
+        "copy_visibility_accuracy": 0.7239583134651184,
+        "success_accuracy": 0.9583333134651184,
+        "success_prevalence": 0.5
+      }
+    },
+    "test": {
+      "look": {
+        "count": 16,
+        "motion_mm": 0.007704093586653471,
+        "object_errors_mm": [
+          0.007704093120992184,
+          0.007704093120992184
+        ],
+        "stationary_mm": 0.007704093586653471,
+        "visibility_accuracy": 1.0,
+        "copy_visibility_accuracy": 0.6875
+      },
+      "push": {
+        "count": 24,
+        "motion_mm": 24.5076961517334,
+        "object_errors_mm": [
+          34.24764633178711,
+          14.76775074005127
+        ],
+        "stationary_mm": 41.45773696899414,
+        "visibility_accuracy": 0.8958333134651184,
+        "copy_visibility_accuracy": 0.8958333134651184,
+        "cube_moved_count": 5,
+        "moving_cube_error_mm": 25.183717727661133
+      },
+      "grasp": {
+        "count": 96,
+        "motion_mm": 59.74578857421875,
+        "object_errors_mm": [
+          77.96151733398438,
+          41.53005599975586
+        ],
+        "stationary_mm": 69.70359802246094,
+        "visibility_accuracy": 0.765625,
+        "copy_visibility_accuracy": 0.8177083134651184,
+        "success_accuracy": 0.7916666865348816,
+        "success_prevalence": 0.3333333432674408
+      }
+    }
+  },
+  "graph_oracle": {
+    "validation_loss": 0.10290107131004333,
+    "epoch": 170,
+    "validation": {
+      "look": {
+        "count": 16,
+        "motion_mm": 0.007704093586653471,
+        "object_errors_mm": [
+          0.007704093120992184,
+          0.007704093120992184
+        ],
+        "stationary_mm": 0.007704093586653471,
+        "visibility_accuracy": 1.0,
+        "copy_visibility_accuracy": 0.75
+      },
+      "push": {
+        "count": 24,
+        "motion_mm": 20.30042839050293,
+        "object_errors_mm": [
+          29.22895622253418,
+          11.371903419494629
+        ],
+        "stationary_mm": 44.09244155883789,
+        "visibility_accuracy": 0.9583333134651184,
+        "copy_visibility_accuracy": 0.9583333134651184,
+        "cube_moved_count": 3,
+        "moving_cube_error_mm": 26.503828048706055
+      },
+      "grasp": {
+        "count": 96,
+        "motion_mm": 41.16115188598633,
+        "object_errors_mm": [
+          47.3516731262207,
+          34.97063064575195
+        ],
+        "stationary_mm": 102.9774398803711,
+        "visibility_accuracy": 0.9114583134651184,
+        "copy_visibility_accuracy": 0.7239583134651184,
+        "success_accuracy": 0.9166666865348816,
+        "success_prevalence": 0.5
+      }
+    },
+    "test": {
+      "look": {
+        "count": 16,
+        "motion_mm": 0.007704093586653471,
+        "object_errors_mm": [
+          0.007704093120992184,
+          0.007704093120992184
+        ],
+        "stationary_mm": 0.007704093586653471,
+        "visibility_accuracy": 1.0,
+        "copy_visibility_accuracy": 0.6875
+      },
+      "push": {
+        "count": 24,
+        "motion_mm": 23.787534713745117,
+        "object_errors_mm": [
+          38.52302169799805,
+          9.052050590515137
+        ],
+        "stationary_mm": 41.45773696899414,
+        "visibility_accuracy": 0.8958333134651184,
+        "copy_visibility_accuracy": 0.8958333134651184,
+        "cube_moved_count": 5,
+        "moving_cube_error_mm": 23.80154037475586
+      },
+      "grasp": {
+        "count": 96,
+        "motion_mm": 59.8289794921875,
+        "object_errors_mm": [
+          86.91002655029297,
+          32.747928619384766
+        ],
+        "stationary_mm": 69.70359802246094,
+        "visibility_accuracy": 0.7708333134651184,
+        "copy_visibility_accuracy": 0.8177083134651184,
+        "success_accuracy": 0.7708333134651184,
+        "success_prevalence": 0.3333333432674408
+      }
+    }
+  },
+  "selected": "graph"
+}

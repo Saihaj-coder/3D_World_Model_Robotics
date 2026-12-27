@@ -2,6 +2,28 @@
 
 Can an agent decide when to change viewpoint, push a blocker, or grasp a requested object? This project builds from predicting a single push to locating objects from RGB-D and retrieving one in a MuJoCo shelf.
 
+## Milestone 5 — Train the visual world model
+
+Given a wrist RGB-D observation and a hypothetical look, push or grasp, the trained model predicts what happens one action later. Frozen DINOv2 patch embeddings supply appearance. Backprojected depth supplies shelf geometry. A two-object graph combines both with the proposed action and predicts object displacements, visibility and grasp success. [Architecture, worked example, loss and reproduction commands](VISUAL_WORLD_MODEL.md)
+
+![Architecture and an example held-out forecast](results/visual_v1/architecture.png)
+
+We trained on 48 layouts, selected a checkpoint on eight validation layouts and evaluated once the model selection was fixed on eight separate test layouts. Removing repeated transitions left 816 training, 136 validation and 136 test examples. AdamW optimized the full training batch for 300 epochs with one fixed initialization per architecture. Checkpoints were compared every five epochs using the combined validation loss. Among the two DINOv2 models the graph checkpoint at epoch 165 had the lowest validation loss (0.0764 versus 0.0838 for the flat network).
+
+| Model inputs and interaction | Validation push error | Test push error | Test grasp motion error |
+| --- | ---: | ---: | ---: |
+| Copy object positions | 44.09 mm | 41.46 mm | 69.70 mm |
+| Command only, flat network | 23.34 mm | 24.43 mm | 76.29 mm |
+| RGB-D geometry, flat network | 20.99 mm | 24.11 mm | 58.58 mm |
+| Geometry + DINOv2, flat network | 22.33 mm | **22.72 mm** | 65.28 mm |
+| RGB-D geometry, graph network | 24.00 mm | 24.51 mm | 59.75 mm |
+| Geometry + DINOv2, graph network (selected) | 20.67 mm | 23.36 mm | 61.45 mm |
+| Privileged centers and sizes, graph diagnostic | 20.30 mm | 23.79 mm | 59.83 mm |
+
+Errors average the Euclidean displacement error of both objects. The privileged diagnostic replaces observed geometry with simulator centers and sizes, removes appearance, and retrains the predictor. Its test result is close to the visual graph's. With these eight layouts we cannot reliably assign a fraction of the error to perception. On the five test pushes that moved the cube more than 5 mm, the selected graph's cube error was 26.34 mm versus 20.79 mm for the flat visual model. The present sample gives no consistent graph advantage on contact dynamics.
+
+The selected model classified **77 of 96 grasp outcomes** correctly. Always predicting failure gets 64 of 96. It also predicted both objects visible on all 16 looks. Both objects actually appeared in every resulting view, so an always-visible rule also scores 100%. The dataset uses two color-coded cuboids and commands scripted with simulator access. These results measure one-step forecasts under that collection policy. [Checkpoint](results/visual_v1/world.pt) · [Per-action metrics](results/visual_v1/metrics.json) · [Held-out predictions keyed by dataset row](results/visual_v1/held_out.npz)
+
 ## Milestone 4 — Collect sequences for the visual world model
 
 The [retrieval-v1 dataset](datasets/retrieval-v1) contains **1,664 transitions in 768 short sequences from 64 layouts**. Each sequence requests one of two cuboids. Four arrangement families vary separation and occlusion. Each layout samples object dimensions, masses at fixed density, positions, and yaw. For each goal we reset the same layout six times to try alternative actions. On training layout 0, after the same camera move, a forward push moved the blue box 142 mm and the orange cube 103 mm. A lateral push moved the box 152 mm and left the cube still. The missed push moved neither object appreciably.
