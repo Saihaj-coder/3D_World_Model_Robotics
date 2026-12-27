@@ -24,18 +24,25 @@ class VisualEncoder:
         self.session = ort.InferenceSession(str(weights), options, providers=["CPUExecutionProvider"])
         self.cache = {}
 
+    def patch_grid(self, rgb):
+        image = Image.fromarray(rgb).resize((224, 224), Image.Resampling.BILINEAR)
+        x = np.asarray(image, dtype=np.float32) / 255
+        x = (x - [.485, .456, .406]) / [.229, .224, .225]
+        tokens = self.session.run(None, {"pixel_values": x.transpose(2, 0, 1)[None].astype("f")})[0]
+        return tokens[0, 1:].reshape(16, 16, 384)
+
+    @staticmethod
+    def patch_weights(rgb, name):
+        mask = Image.fromarray(mask_for(rgb, name)).resize((224, 224), Image.Resampling.NEAREST)
+        return np.asarray(mask).reshape(16, 14, 16, 14).sum(axis=(1, 3))
+
     def appearance(self, rgb):
         key = hashlib.sha256(rgb.tobytes()).digest()
         if key not in self.cache:
-            image = Image.fromarray(rgb).resize((224, 224), Image.Resampling.BILINEAR)
-            x = np.asarray(image, dtype=np.float32) / 255
-            x = (x - [.485, .456, .406]) / [.229, .224, .225]
-            tokens = self.session.run(None, {"pixel_values": x.transpose(2, 0, 1)[None].astype("f")})[0]
-            patches = tokens[0, 1:].reshape(16, 16, 384)
+            patches = self.patch_grid(rgb)
             vectors = []
             for name in OBJECTS:
-                mask = Image.fromarray(mask_for(rgb, name)).resize((224, 224), Image.Resampling.NEAREST)
-                weights = np.asarray(mask).reshape(16, 14, 16, 14).sum(axis=(1, 3))
+                weights = self.patch_weights(rgb, name)
                 v = np.einsum("ij,ijd->d", weights, patches) / max(weights.sum(), 1)
                 vectors.append(v / max(np.linalg.norm(v), 1e-6))
             self.cache[key] = np.array(vectors, np.float32)

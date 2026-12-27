@@ -8,6 +8,8 @@ Given a wrist RGB-D observation and a hypothetical look, push or grasp, the trai
 
 ![Architecture and an example held-out forecast](results/visual_v1/architecture.png)
 
+Inspect a real forward pass from patch weights to loss in the [illustrated tensor walkthrough](VISUAL_WORLD_MODEL.md). The [four-page vector PDF](results/visual_v1/architecture_plates.pdf) shows the encoder internals, measured point cloud, both predictors and training targets. The [numeric trace](results/visual_v1/row4.json) contains the complete pooled DINO vectors, fused tokens, messages, logits and targets for the same push.
+
 We trained on 48 layouts, selected a checkpoint on eight validation layouts and evaluated once the model selection was fixed on eight separate test layouts. Removing repeated transitions left 816 training, 136 validation and 136 test examples. AdamW optimized the full training batch for 300 epochs with one fixed initialization per architecture. Checkpoints were compared every five epochs using the combined validation loss. Among the two DINOv2 models the graph checkpoint at epoch 165 had the lowest validation loss (0.0764 versus 0.0838 for the flat network).
 
 | Model inputs and interaction | Validation push error | Test push error | Test grasp motion error |
