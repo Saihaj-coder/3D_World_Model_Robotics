@@ -98,8 +98,26 @@ def sightline(states, goal, sizes, pose, obs):
     return (inside & ~shadow).any(axis=1)
 
 
+def location_information(points, detection):
+    """Fraction of discrete location entropy resolved by an exact-cell reveal or a miss."""
+    _, groups, counts = np.unique(points, axis=0, return_inverse=True, return_counts=True)
+    if len(counts) == 1:
+        return 0.
+    prior = counts / len(points)
+    prior_entropy = -np.sum(prior*np.log2(prior))
+    missed = np.bincount(groups, weights=1.-detection, minlength=len(counts))/len(points)
+    mass = missed.sum()
+    if mass <= 1e-12:
+        return 1.
+    posterior = missed[missed > 0]/mass
+    return float(np.clip(1. + mass*np.sum(posterior*np.log2(posterior))/prior_entropy, 0., 1.))
+
+
 class MPC:
-    def __init__(self, model, encoder, terminal_table):
+    def __init__(self, model, encoder, terminal_table, *, objective=None):
+        if objective not in (None, "retrieval", "target_information", "scene_information"):
+            raise ValueError("Unknown planning objective")
+        self.objective = objective
         self.model, self.encoder, self.table = model, encoder, terminal_table
         nominal = cuboid_half_sizes()
         self.sizes = np.stack([nominal[name] for name in OBJECTS])
@@ -152,18 +170,25 @@ class MPC:
             available = np.ones(len(states))
             delta = np.zeros((2, 3))
             q_vis = None
+            info_gain = np.zeros(2)
             if kind != "grasp":
                 pred = self.model.forecast(self.encoder, obs, action)
                 delta = pred["delta_xyz_m"]
                 end = states + delta
                 q_vis = float(pred["visible_probability"][goal])
-                if kind == "push" or not np.isfinite(centers[goal]).all():
+                if self.objective is not None or kind == "push" or not np.isfinite(centers[goal]).all():
                     if kind == "look":
                         mount = STATIONS[action.station]+obs.world_from_camera[:3, 3]-obs.wrist_xyz
                         pose = Camera(mount).pose
                     else:
                         pose = obs.world_from_camera
-                    available = q_vis*sightline(end, goal, self.sizes, pose, obs)
+                    if kind == "push" or not np.isfinite(centers[goal]).all():
+                        available = q_vis*sightline(end, goal, self.sizes, pose, obs)
+                    if self.objective is not None:
+                        for i in range(2):
+                            if not np.isfinite(centers[i]).all():
+                                detection = pred["visible_probability"][i]*sightline(end, i, self.sizes, pose, obs)
+                                info_gain[i] = location_information(states[:, i], detection)
             target = end[:, goal]
             obstruction = blocked(target, end[:, 1-goal], self.sizes[1-goal, 0])
             terminal = np.where(obstruction, self.table["blocked"]["value"], self.table["clear"]["value"])
@@ -178,4 +203,9 @@ class MPC:
                                    fraction_blocked=float(obstruction.mean()), retrieval=float(retrieval),
                                    action_cost=float(cost), non_goal_motion_m=float(disturbance),
                                    score=float(retrieval-cost-DISTURBANCE_PER_M*disturbance)))
+            if self.objective is not None:
+                utilities = dict(retrieval=float(retrieval), target_information=float(info_gain[goal]),
+                                 scene_information=float(info_gain.mean()))
+                self.trace[-1].update(utilities=utilities, score=float(
+                    utilities[self.objective]-cost-DISTURBANCE_PER_M*disturbance))
         return actions[int(np.argmax([s["score"] for s in self.trace]))] if actions else None

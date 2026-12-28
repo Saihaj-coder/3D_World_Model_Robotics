@@ -2,6 +2,12 @@
 
 Can an agent decide when to change viewpoint, push a blocker, or grasp a requested object? This project builds from predicting a single push to locating objects from RGB-D and retrieving one in a MuJoCo shelf.
 
+## Milestone 7 — Change the request on the same shelf
+
+On 64 fresh layouts, switching the request from the blue box to the orange cube changed the first primitive on **51/64 shelves**. A box request always began with a grasp. A cube request began with a look on 40 shelves, a push on 11, and a differently aimed grasp on 13. Ordinary retrieval MPC succeeded on **102/128 requests**. Forcing the opposite request's exact opening and then replanning succeeded on **62/128**. When transferring just the primitive and keeping its parameters appropriate for the actual goal, the comparison was **53/62 versus 49/62** eligible requests.
+
+Median non-goal travel was 0.008 mm for box requests and 123.6 mm for cube requests. One repeated push sequence sent the blue box off the shelf and strongly affected the mean. [Paired outcomes, controlled replays and failure analysis](GOAL_SWAP_RESULTS.md) · [Experiment protocol](GOAL_SWAP_PROTOCOL.md) · [Per-shelf results](results/goal_swap_v1/pairs.csv)
+
 ## Milestone 6 — Plan a grasp through a look or a push
 
 The controller compares a direct grasp with two-step plans using the frozen visual world model and a terminal grasp value fitted on training outcomes. The model forecasts object motion and visibility from the current wrist RGB-D. The planner tests the grasp corridor in each possible resulting layout, executes one command, reads a real observation and replans. A hidden target has several plausible centers until a camera view supplies enough points to fit it. [Worked scores, belief update and runnable example](MPC_PLANNER.md)
