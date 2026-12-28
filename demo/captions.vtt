@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.420
+Here are two runs on the exact same simulated shelf.
+
+00:00:03.720 --> 00:00:05.520
+The gripper starts in the same place.
+
+00:00:05.940 --> 00:00:08.080
+All we change is the requested object.
+
+00:00:08.660 --> 00:00:09.840
+Watch the left run.
+
+00:00:10.220 --> 00:00:13.520
+Ask for the blue box, and the gripper takes it straight out.
+
+00:00:13.760 --> 00:00:16.300
+Ask for the orange cube, on the right,
+
+00:00:16.460 --> 00:00:19.900
+and it first pushes the box aside to make room.
+
+00:00:20.300 --> 00:00:21.200
+How does it decide?
+
+00:00:21.600 --> 00:00:23.680
+A wrist camera supplies color and depth.
+
+00:00:23.840 --> 00:00:26.040
+Frozen visual features describe each object,
+
+00:00:26.260 --> 00:00:28.700
+and depth places its visible surfaces in three dimensions.
+
+00:00:28.700 --> 00:00:30.980
+A graph network predicts how a proposed
+
+00:00:30.980 --> 00:00:33.500
+action changes object positions and visibility.
+
+00:00:34.080 --> 00:00:35.720
+The planner uses that forecast to
+
+00:00:35.720 --> 00:00:37.800
+check whether the fingers could reach the target.
+
+00:00:38.200 --> 00:00:41.840
+It executes one action, takes a fresh observation, and plans again.
+
+00:00:42.220 --> 00:00:44.820
+Across 64 new shelves, changing the target
+
+00:00:44.820 --> 00:00:46.780
+changed the first action type on 51.
+
+00:00:47.400 --> 00:00:49.440
+The blue box always prompted a grasp.
+
+00:00:49.840 --> 00:00:52.520
+For the cube, the most common opening was a look.
+
+00:00:53.080 --> 00:00:56.740
+The retrieval planner succeeded on 102 of 128 requests.
+
+00:00:56.740 --> 00:01:00.340
+Each information-seeking planner succeeded on 76.
+
+00:01:00.840 --> 00:01:02.740
+There was a cost to reaching behind the box.
+
+00:01:03.020 --> 00:01:06.640
+On cube requests, the other object moved a median of about 12 centimeters.
