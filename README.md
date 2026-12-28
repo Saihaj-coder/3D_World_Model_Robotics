@@ -2,6 +2,20 @@
 
 Can an agent decide when to change viewpoint, push a blocker, or grasp a requested object? This project builds from predicting a single push to locating objects from RGB-D and retrieving one in a MuJoCo shelf.
 
+## Milestone 6 — Plan a grasp through a look or a push
+
+The controller compares a direct grasp with two-step plans using the frozen visual world model and a terminal grasp value fitted on training outcomes. The model forecasts object motion and visibility from the current wrist RGB-D. The planner tests the grasp corridor in each possible resulting layout, executes one command, reads a real observation and replans. A hidden target has several plausible centers until a camera view supplies enough points to fit it. [Worked scores, belief update and runnable example](MPC_PLANNER.md)
+
+![Wrist views and candidate plan scores on a hidden shelf and a blocked shelf](results/mpc_v1/plan_comparison.png)
+
+| Controller | Fixtures | Validation | Test | Mean test actions | Mean test non-goal travel |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Horizon-two MPC | 24/24 | 12/16 | 15/16 | 2.25 | 71.1 mm |
+| MPC with predicted push displacement set to zero | 24/24 | 11/16 | 14/16 | 3.13 | 52.8 mm |
+| Milestone 3 geometric controller | 24/24 | 7/16 | 13/16 | 2.31 | 64.2 mm |
+
+Each validation or test column contains two goal requests on each of eight layouts. The stationary-push control still executes real pushes and replans on real observations. MPC gained one test extraction over that control and two over the geometric controller, while moving the other object farther on average. On the failed test request (layout 31, orange cube), two pushes and two looks ended with no feasible candidate. This is an initial comparison on a small two-object benchmark. [All results](results/mpc_v1/metrics.json) · [Decision traces](results/mpc_v1/trials.json)
+
 ## Milestone 5 — Train the visual world model
 
 Given a wrist RGB-D observation and a hypothetical look, push or grasp, the trained model predicts what happens one action later. Frozen DINOv2 patch embeddings supply appearance. Backprojected depth supplies shelf geometry. A two-object graph combines both with the proposed action and predicts object displacements, visibility and grasp success. [Architecture, worked example, loss and reproduction commands](VISUAL_WORLD_MODEL.md)

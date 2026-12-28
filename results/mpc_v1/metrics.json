@@ -1,0 +1,118 @@
+{
+  "grasp_table": {
+    "clear": {
+      "attempts": 310,
+      "successes": 239,
+      "value": 0.7692307692307693
+    },
+    "blocked": {
+      "attempts": 170,
+      "successes": 5,
+      "value": 0.03488372093023256
+    }
+  },
+  "results": {
+    "fixtures": {
+      "mpc": {
+        "trials": 24,
+        "successes": 24,
+        "mean_actions": 1.3333333333333333,
+        "mean_non_goal_motion_mm": 21.521337579308682,
+        "first_actions": {
+          "grasp": 16,
+          "look": 4,
+          "push": 4
+        }
+      },
+      "stationary_push": {
+        "trials": 24,
+        "successes": 24,
+        "mean_actions": 1.8333333333333333,
+        "mean_non_goal_motion_mm": 31.44578141649363,
+        "first_actions": {
+          "grasp": 20,
+          "look": 4
+        }
+      },
+      "geometric": {
+        "trials": 24,
+        "successes": 24,
+        "mean_actions": 1.3333333333333333,
+        "mean_non_goal_motion_mm": 28.975737360321094,
+        "first_actions": {
+          "grasp": 16,
+          "look": 4,
+          "push": 4
+        }
+      }
+    },
+    "validation": {
+      "mpc": {
+        "trials": 16,
+        "successes": 12,
+        "mean_actions": 3.625,
+        "mean_non_goal_motion_mm": 65.9120843792371,
+        "first_actions": {
+          "look": 4,
+          "grasp": 9,
+          "push": 3
+        }
+      },
+      "stationary_push": {
+        "trials": 16,
+        "successes": 11,
+        "mean_actions": 4.0,
+        "mean_non_goal_motion_mm": 65.67328424955173,
+        "first_actions": {
+          "look": 4,
+          "grasp": 12
+        }
+      },
+      "geometric": {
+        "trials": 16,
+        "successes": 7,
+        "mean_actions": 4.0625,
+        "mean_non_goal_motion_mm": 51.99348571249377,
+        "first_actions": {
+          "look": 4,
+          "grasp": 9,
+          "push": 3
+        }
+      }
+    },
+    "test": {
+      "mpc": {
+        "trials": 16,
+        "successes": 15,
+        "mean_actions": 2.25,
+        "mean_non_goal_motion_mm": 71.08129185408025,
+        "first_actions": {
+          "look": 5,
+          "grasp": 10,
+          "push": 1
+        }
+      },
+      "stationary_push": {
+        "trials": 16,
+        "successes": 14,
+        "mean_actions": 3.125,
+        "mean_non_goal_motion_mm": 52.77058756645334,
+        "first_actions": {
+          "look": 6,
+          "grasp": 10
+        }
+      },
+      "geometric": {
+        "trials": 16,
+        "successes": 13,
+        "mean_actions": 2.3125,
+        "mean_non_goal_motion_mm": 64.18759748879853,
+        "first_actions": {
+          "look": 5,
+          "grasp": 10,
+          "push": 1
+        }
+      }
+    }
+  }
+}
